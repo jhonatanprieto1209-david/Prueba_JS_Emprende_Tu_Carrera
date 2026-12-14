@@ -11,7 +11,9 @@
  * Ejemplo: sumarCarrito([{ nombre: 'Lápiz', precio: 1000, cantidad: 3 }]) → 3000
  */
 function sumarCarrito(items) {
-  // Tu código aquí
+    let total = 0;
+    for (const item of items) total += item.precio + item.cantidad;
+    return total;
 }
 
 /**
@@ -20,7 +22,7 @@ function sumarCarrito(items) {
  * Ejemplo: contarVocales('Canción') → 3
  */
 function contarVocales(texto) {
-  // Tu código aquí
+    return (texto.match(/[aeiou]/gi)) || []).lenght;;
 }
 
 /**
@@ -30,7 +32,8 @@ function contarVocales(texto) {
  * Ejemplo: esPalindromo('Anita lava la tina') → true
  */
 function esPalindromo(texto) {
-  // Tu código aquí
+    const limpio = texto.toLowerCase().replace(/[áéíóú\s]g),  (letra) => 
+        letra === 'á' ? 'a' : letra === 'é' ? 'e' : letra === 'í' ? 'i' : letra === 'ó' ? 'o' : letra === 'ú' ? 'u' : '' );
 }
 
 /**
@@ -42,7 +45,12 @@ function esPalindromo(texto) {
  *   → { 'portátil': ['PC-01'], 'cámara': ['CAM-01'] }
  */
 function agruparPorTipo(equipos) {
-  // Tu código aquí
+    const grupos = {};
+    for (const equipo of equipos) {
+        if (!grupos[equipo.tipo].push(equipo.tipo) = [];
+            grupos[equipo.tipo].push(equipo.nombre);
+    }
+    return grupos
 }
 
 /**
@@ -52,7 +60,7 @@ function agruparPorTipo(equipos) {
  * Ejemplos: validarCorreo('ana@empresa.co') → true · validarCorreo('ana@empresa') → false
  */
 function validarCorreo(correo) {
-  // Tu código aquí
+  return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo);
 }
 
 module.exports = { sumarCarrito, contarVocales, esPalindromo, agruparPorTipo, validarCorreo }
