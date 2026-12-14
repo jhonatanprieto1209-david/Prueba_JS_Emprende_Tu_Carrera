@@ -12,7 +12,7 @@
  */
 function sumarCarrito(items) {
     let total = 0;
-    for (const item of items) total += item.precio + item.cantidad;
+    for (const item of items) total += item.precio * item.cantidad;
     return total;
 }
 
@@ -22,7 +22,7 @@ function sumarCarrito(items) {
  * Ejemplo: contarVocales('Canción') → 3
  */
 function contarVocales(texto) {
-    return (texto.match(/[aeiou]/gi)) || []).lenght;;
+    return (texto.match(/[aeiou]/gi)) || [].length;
 }
 
 /**
@@ -32,9 +32,10 @@ function contarVocales(texto) {
  * Ejemplo: esPalindromo('Anita lava la tina') → true
  */
 function esPalindromo(texto) {
-    const limpio = texto.toLowerCase().replace(/[áéíóú\s]g),  (letra) => 
+    const limpio = texto.toLowerCase().replace(/[áéíóú\s]/g, (letra) => 
         letra === 'á' ? 'a' : letra === 'é' ? 'e' : letra === 'í' ? 'i' : letra === 'ó' ? 'o' : letra === 'ú' ? 'u' : '' );
-        return limpio === limpio.split('').reverse().join('');
+    const inverso = limpio.split('').reverse().join('');
+    return limpio === inverso;
 }
 
 /**
@@ -48,10 +49,12 @@ function esPalindromo(texto) {
 function agruparPorTipo(equipos) {
     const grupos = {};
     for (const equipo of equipos) {
-        if (!grupos[equipo.tipo].push(equipo.tipo) = [];
-            grupos[equipo.tipo].push(equipo.nombre);
+        if (!grupos[equipo.tipo]) {
+            grupos[equipo.tipo] = [];
+        }
+        grupos[equipo.tipo].push(equipo.nombre);
     }
-    return grupos
+    return grupos;
 }
 
 /**
