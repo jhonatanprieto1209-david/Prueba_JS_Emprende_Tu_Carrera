@@ -34,6 +34,7 @@ function contarVocales(texto) {
 function esPalindromo(texto) {
     const limpio = texto.toLowerCase().replace(/[áéíóú\s]g),  (letra) => 
         letra === 'á' ? 'a' : letra === 'é' ? 'e' : letra === 'í' ? 'i' : letra === 'ó' ? 'o' : letra === 'ú' ? 'u' : '' );
+        return limpio === limpio.split('').reverse().join('');
 }
 
 /**
